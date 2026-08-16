@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Security Management System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    padding: 25px;
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header p {
+    margin-top: 7px;
+    color: #cbd5e1;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 18px rgba(15,23,42,0.08);
+    margin-bottom: 22px;
+}
+
+.stat {
+    border-left: 5px solid #2563eb;
+}
+
+.stat h3 {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.stat .number {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.stat small {
+    display: block;
+    margin-top: 7px;
+    color: #64748b;
+}
+
+.blue {
+    border-left-color: #2563eb;
+}
+
+.red {
+    border-left-color: #dc2626;
+}
+
+.green {
+    border-left-color: #16a34a;
+}
+
+.orange {
+    border-left-color: #ea580c;
+}
+
+h2 {
+    margin-bottom: 18px;
+    color: #1e3a8a;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.score-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: conic-gradient(#16a34a 0deg, #e2e8f0 0deg);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.score-circle::before {
+    content: "";
+    width: 115px;
+    height: 115px;
+    background: white;
+    position: absolute;
+    border-radius: 50%;
+}
+
+.score-number {
+    position: relative;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.score-info {
+    flex: 1;
+}
+
+.progress {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    transition: 0.6s;
+}
+
+.green-bar {
+    background: #16a34a;
+}
+
+.blue-bar {
+    background: #2563eb;
+}
+
+.orange-bar {
+    background: #ea580c;
+}
+
+.red-bar {
+    background: #dc2626;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.safe {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.info {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+th {
+    background: #f8fafc;
+    color: #334155;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.primary:hover {
+    background: #1d4ed8;
+}
+
+.danger-btn {
+    background: #dc2626;
+    color: white;
+}
+
+.success-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.dark-btn {
+    background: #0f172a;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+input,
+select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #2563eb;
+}
+
+.alert {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+    border-left: 5px solid #2563eb;
+}
+
+.alert.high {
+    border-left-color: #dc2626;
+}
+
+.alert.medium {
+    border-left-color: #ea580c;
+}
+
+.alert.low {
+    border-left-color: #16a34a;
+}
+
+.alert-title {
+    font-weight: bold;
+}
+
+.alert-time {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.resource {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.resource:last-child {
+    border-bottom: none;
+}
+
+.resource-name {
+    font-weight: bold;
+}
+
+.resource-type {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.scan-box {
+    text-align: center;
+    padding: 25px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.scan-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.scan-result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.log {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.log strong {
+    color: #1e3a8a;
+}
+
+.log small {
+    color: #64748b;
+}
+
+.footer {
+    text-align: center;
+    color: #64748b;
+    padding: 30px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    background: rgba(15,23,42,0.65);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+@media(max-width: 850px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .score-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    table {
+        min-width: 750px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div>
+            <h1>☁️ Cloud Security Management System</h1>
+            <p>Monitor cloud resources, security alerts, IAM activity and vulnerabilities</p>
+        </div>
+
+        <button class="primary" onclick="runSecurityScan()">
+            🔍 Run Security Scan
+        </button>
+    </div>
+</header>
+
+
+<div class="container">
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+
+        <div class="card stat blue">
+            <h3>☁️ Cloud Resources</h3>
+            <div class="number" id="resourceCount">12</div>
+            <small>Active resources</small>
+        </div>
+
+        <div class="card stat red">
+            <h3>🚨 Security Threats</h3>
+            <div class="number" id="threatCount">4</div>
+            <small>Requires attention</small>
+        </div>
+
+        <div class="card stat green">
+            <h3>👤 Active Users</h3>
+            <div class="number" id="userCount">18</div>
+            <small>Currently monitored</small>
+        </div>
+
+        <div class="card stat orange">
+            <h3>⚠️ Vulnerabilities</h3>
+            <div class="number" id="vulnerabilityCount">7</div>
+            <small>Detected issues</small>
+        </div>
+
+    </div>
+
+
+    <!-- SECURITY SCORE -->
+    <div class="card">
+
+        <h2>🛡️ Cloud Security Score</h2>
+
+        <div class="score-section">
+
+            <div class="score-circle" id="scoreCircle">
+                <div class="score-number" id="securityScore">
+                    82
+                </div>
+            </div>
+
+            <div class="score-info">
+
+                <h3 id="securityStatus">
+                    Good Security
+                </h3>
+
+                <p style="margin-top:8px;color:#64748b;">
+                    Your cloud environment has a good security posture,
+                    but several issues require attention.
+                </p>
+
+                <div class="progress">
+                    <div
+                        id="securityProgress"
+                        class="progress-bar green-bar"
+                        style="width:82%">
+                    </div>
+                </div>
+
+                <p style="margin-top:8px;">
+                    Security posture: <strong id="posture">82%</strong>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ALERTS + SCANNER -->
+    <div class="grid">
+
+        <div class="card">
+
+            <h2>🚨 Security Alerts</h2>
+
+            <div id="alerts">
+
+                <div class="alert high">
+
+                    <div>
+                        <div class="alert-title">
+                            🔴 Multiple Failed Login Attempts
+                        </div>
+
+                        <div class="alert-time">
+                            2 minutes ago • Authentication
+                        </div>
+                    </div>
+
+                    <span class="status danger">HIGH</span>
+
+                </div>
+
+
+                <div class="alert medium">
+
+                    <div>
+                        <div class="alert-title">
+                            🟠 Public Storage Resource
+                        </div>
+
+                        <div class="alert-time">
+                            15 minutes ago • Storage
+                        </div>
+                    </div>
+
+                    <span class="status warning">MEDIUM</span>
+
+                </div>
+
+
+                <div class="alert medium">
+
+                    <div>
+                        <div class="alert-title">
+                            🟠 Weak Password Policy
+                        </div>
+
+                        <div class="alert-time">
+                            32 minutes ago • IAM
+                        </div>
+                    </div>
+
+                    <span class="status warning">MEDIUM</span>
+
+                </div>
+
+
+                <div class="alert low">
+
+                    <div>
+                        <div class="alert-title">
+                            🟢 Security Policy Updated
+                        </div>
+
+                        <div class="alert-time">
+                            1 hour ago • Policy
+                        </div>
+                    </div>
+
+                    <span class="status safe">LOW</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>🔍 Vulnerability Scanner</h2>
+
+            <div class="scan-box">
+
+                <div class="scan-icon">🛡️</div>
+
+                <p>
+                    Scan your simulated cloud environment
+                    for common security configuration issues.
+                </p>
+
+                <br>
+
+                <button
+                    class="primary"
+                    onclick="runSecurityScan()">
+                    Start Scan
+                </button>
+
+                <div
+                    class="scan-result"
+                    id="scanResult">
+                    No scan performed yet.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CLOUD RESOURCES -->
+    <div class="card">
+
+        <div class="toolbar">
+
+            <h2>☁️ Cloud Resources</h2>
+
+            <div>
+                <input
+                    type="text"
+                    id="resourceSearch"
+                    placeholder="Search resources..."
+                    onkeyup="filterResources()">
+
+                <select id="resourceFilter"
+                        onchange="filterResources()">
+
+                    <option value="all">All</option>
+                    <option value="secure">Secure</option>
+                    <option value="warning">Warning</option>
+                    <option value="critical">Critical</option>
+
+                </select>
+            </div>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Resource</th>
+                        <th>Type</th>
+                        <th>Region</th>
+                        <th>Status</th>
+                        <th>Security</th>
+                    </tr>
+                </thead>
+
+                <tbody id="resourceTable">
+
+                    <tr data-status="secure">
+                        <td>web-server-01</td>
+                        <td>Virtual Machine</td>
+                        <td>Asia South</td>
+                        <td><span class="status safe">Running</span></td>
+                        <td><span class="status safe">Secure</span></td>
+                    </tr>
+
+                    <tr data-status="warning">
+                        <td>database-prod</td>
+                        <td>Database</td>
+                        <td>Asia South</td>
+                        <td><span class="status safe">Running</span></td>
+                        <td><span class="status warning">Warning</span></td>
+                    </tr>
+
+                    <tr data-status="critical">
+                        <td>storage-public</td>
+                        <td>Object Storage</td>
+                        <td>Asia South</td>
+                        <td><span class="status safe">Active</span></td>
+                        <td><span class="status danger">Critical</span></td>
+                    </tr>
+
+                    <tr data-status="secure">
+                        <td>api-server-02</td>
+                        <td>Virtual Machine</td>
+                        <td>US East</td>
+                        <td><span class="status safe">Running</span></td>
+                        <td><span class="status safe">Secure</span></td>
+                    </tr>
+
+                    <tr data-status="warning">
+                        <td>backup-storage</td>
+                        <td>Object Storage</td>
+                        <td>Europe West</td>
+                        <td><span class="status safe">Active</span></td>
+                        <td><span class="status warning">Warning</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- IAM -->
+    <div class="card">
+
+        <div class="toolbar">
+
+            <h2>👤 Identity & Access Management</h2>
+
+            <button class="primary" onclick="openUserModal()">
+                + Add User
+            </button>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>MFA</th>
+                        <th>Last Login</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="userTable">
+
+                    <tr>
+                        <td>admin@cloud.local</td>
+                        <td>Administrator</td>
+                        <td><span class="status safe">Enabled</span></td>
+                        <td>2 min ago</td>
+                        <td><span class="status safe">Active</span></td>
+                        <td>
+                            <button
+                                class="danger-btn"
+                                onclick="blockUser(this)">
+                                Block
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>developer@cloud.local</td>
+                        <td>Developer</td>
+                        <td><span class="status safe">Enabled</span></td>
+                        <td>10 min ago</td>
+                        <td><span class="status safe">Active</span></td>
+                        <td>
+                            <button
+                                class="danger-btn"
+                                onclick="blockUser(this)">
+                                Block
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>analyst@cloud.local</td>
+                        <td>Analyst</td>
+                        <td><span class="status danger">Disabled</span></td>
+                        <td>1 day ago</td>
+                        <td><span class="status warning">Review</span></td>
+                        <td>
+                            <button
+                                class="success-btn"
+                                onclick="enableMFA(this)">
+                                Enable MFA
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- FIREWALL -->
+    <div class="card">
+
+        <div class="toolbar">
+
+            <h2>🔥 Firewall Rules</h2>
+
+            <button
+                class="primary"
+                onclick="addFirewallRule()">
+                + Add Rule
+            </button>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Rule ID</th>
+                        <th>Protocol</th>
+                        <th>Port</th>
+                        <th>Source</th>
+                        <th>Action</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="firewallTable">
+
+                    <tr>
+                        <td>FW-001</td>
+                        <td>HTTPS</td>
+                        <td>443</td>
+                        <td>0.0.0.0/0</td>
+                        <td>Allow</td>
+                        <td>
+                            <span class="status safe">
+                                Active
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>FW-002</td>
+                        <td>SSH</td>
+                        <td>22</td>
+                        <td>Restricted</td>
+                        <td>Allow</td>
+                        <td>
+                            <span class="status safe">
+                                Active
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>FW-003</td>
+                        <td>HTTP</td>
+                        <td>80</td>
+                        <td>0.0.0.0/0</td>
+                        <td>Allow</td>
+                        <td>
+                            <span class="status warning">
+                                Review
+                            </span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACTIVITY LOG -->
+    <div class="card">
+
+        <h2>📋 Security Activity Logs</h2>
+
+        <div id="activityLogs">
+
+            <div class="log">
+                <strong>Admin</strong>
+                performed a security scan.
+                <br>
+                <small>2 minutes ago</small>
+            </div>
+
+            <div class="log">
+                <strong>Security System</strong>
+                detected multiple failed login attempts.
+                <br>
+                <small>5 minutes ago</small>
+            </div>
+
+            <div class="log">
+                <strong>Developer</strong>
+                accessed API server.
+                <br>
+                <small>12 minutes ago</small>
+            </div>
+
+            <div class="log">
+                <strong>Admin</strong>
+                updated firewall rule FW-003.
+                <br>
+                <small>25 minutes ago</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- USER MODAL -->
+
+<div class="modal" id="userModal">
+
+    <div class="modal-content">
+
+        <h2>Add Cloud User</h2>
+
+        <input
+            type="email"
+            id="newEmail"
+            placeholder="Email address">
+
+        <select id="newRole">
+
+            <option>Administrator</option>
+            <option>Developer</option>
+            <option>Analyst</option>
+            <option>Viewer</option>
+
+        </select>
+
+        <div class="modal-actions">
+
+            <button
+                class="dark-btn"
+                onclick="closeUserModal()">
+                Cancel
+            </button>
+
+            <button
+                class="primary"
+                onclick="addUser()">
+                Add User
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="footer">
+
+    <p>
+        Cloud Security Management System |
+        Frontend Demonstration Project
+    </p>
+
+</div>
+
+
+<script>
+
+let securityScore = 82;
+
+
+// -----------------------------
+// SECURITY SCAN
+// -----------------------------
+
+function runSecurityScan() {
+
+    const result = document.getElementById("scanResult");
+
+    result.innerHTML =
+        "🔄 Scanning cloud resources...";
+
+    setTimeout(() => {
+
+        const vulnerabilities =
+            Math.floor(Math.random() * 6) + 3;
+
+        const newScore =
+            Math.max(
+                60,
+                100 - vulnerabilities * 4
+            );
+
+        securityScore = newScore;
+
+        document.getElementById(
+            "vulnerabilityCount"
+        ).textContent = vulnerabilities;
+
+        updateSecurityScore(newScore);
+
+        result.innerHTML =
+            "⚠️ Scan completed: " +
+            vulnerabilities +
+            " potential issues detected.";
+
+        addLog(
+            "Admin",
+            "completed a cloud security scan."
+        );
+
+    }, 1800);
+
+}
+
+
+// -----------------------------
+// SECURITY SCORE
+// -----------------------------
+
+function updateSecurityScore(score) {
+
+    document.getElementById(
+        "securityScore"
+    ).textContent = score;
+
+    document.getElementById(
+        "securityProgress"
+    ).style.width = score + "%";
+
+    document.getElementById(
+        "posture"
+    ).textContent = score + "%";
+
+    document.getElementById(
+        "scoreCircle"
+    ).style.background =
+        `conic-gradient(#16a34a ${score * 3.6}deg,
+        #e2e8f0 0deg)`;
+
+    let status = "";
+
+    if (score >= 85) {
+        status = "Excellent Security";
+    }
+    else if (score >= 70) {
+        status = "Good Security";
+    }
+    else if (score >= 50) {
+        status = "Needs Attention";
+    }
+    else {
+        status = "Critical Security Risk";
+    }
+
+    document.getElementById(
+        "securityStatus"
+    ).textContent = status;
+}
+
+
+// -----------------------------
+// RESOURCE FILTER
+// -----------------------------
+
+function filterResources() {
+
+    const search =
+        document.getElementById(
+            "resourceSearch"
+        ).value.toLowerCase();
+
+    const filter =
+        document.getElementById(
+            "resourceFilter"
+        ).value;
+
+    const rows =
+        document.querySelectorAll(
+            "#resourceTable tr"
+        );
+
+    rows.forEach(row => {
+
+        const text =
+            row.textContent.toLowerCase();
+
+        const status =
+            row.dataset.status;
+
+        const searchMatch =
+            text.includes(search);
+
+        const filterMatch =
+            filter === "all" ||
+            status === filter;
+
+        row.style.display =
+            searchMatch && filterMatch
+            ? ""
+            : "none";
+
+    });
+
+}
+
+
+// -----------------------------
+// USER MODAL
+// -----------------------------
+
+function openUserModal() {
+
+    document.getElementById(
+        "userModal"
+    ).style.display = "flex";
+
+}
+
+
+function closeUserModal() {
+
+    document.getElementById(
+        "userModal"
+    ).style.display = "none";
+
+}
+
+
+function addUser() {
+
+    const email =
+        document.getElementById(
+            "newEmail"
+        ).value.trim();
+
+    const role =
+        document.getElementById(
+            "newRole"
+        ).value;
+
+    if (!email) {
+
+        alert("Please enter an email address.");
+
+        return;
+    }
+
+    const table =
+        document.getElementById(
+            "userTable"
+        );
+
+    const row =
+        table.insertRow();
+
+    row.innerHTML = `
+
+        <td>${escapeHTML(email)}</td>
+
+        <td>${escapeHTML(role)}</td>
+
+        <td>
+            <span class="status safe">
+                Enabled
+            </span>
+        </td>
+
+        <td>Just now</td>
+
+        <td>
+            <span class="status safe">
+                Active
+            </span>
+        </td>
+
+        <td>
+            <button
+                class="danger-btn"
+                onclick="blockUser(this)">
+                Block
+            </button>
+        </td>
+
+    `;
+
+    const count =
+        document.getElementById(
+            "userCount"
+        );
+
+    count.textContent =
+        parseInt(count.textContent) + 1;
+
+    addLog(
+        "Admin",
+        "created user " + email
+    );
+
+    document.getElementById(
+        "newEmail"
+    ).value = "";
+
+    closeUserModal();
+
+}
+
+
+// -----------------------------
+// BLOCK USER
+// -----------------------------
+
+function blockUser(button) {
+
+    const row =
+        button.closest("tr");
+
+    const statusCell =
+        row.cells[4];
+
+    statusCell.innerHTML =
+        '<span class="status danger">Blocked</span>';
+
+    button.textContent = "Blocked";
+
+    button.disabled = true;
+
+    addLog(
+        "Admin",
+        "blocked a cloud user."
+    );
+
+}
+
+
+// -----------------------------
+// ENABLE MFA
+// -----------------------------
+
+function enableMFA(button) {
+
+    const row =
+        button.closest("tr");
+
+    row.cells[2].innerHTML =
+        '<span class="status safe">Enabled</span>';
+
+    row.cells[4].innerHTML =
+        '<span class="status safe">Active</span>';
+
+    button.textContent = "MFA Enabled";
+
+    button.disabled = true;
+
+    addLog(
+        "Admin",
+        "enabled MFA for a user."
+    );
+
+}
+
+
+// -----------------------------
+// FIREWALL
+// -----------------------------
+
+function addFirewallRule() {
+
+    const table =
+        document.getElementById(
+            "firewallTable"
+        );
+
+    const number =
+        table.rows.length + 1;
+
+    const id =
+        "FW-" +
+        String(number).padStart(3, "0");
+
+    const row =
+        table.insertRow();
+
+    row.innerHTML = `
+
+        <td>${id}</td>
+
+        <td>HTTPS</td>
+
+        <td>443</td>
+
+        <td>Restricted</td>
+
+        <td>Allow</td>
+
+        <td>
+            <span class="status safe">
+                Active
+            </span>
+        </td>
+
+    `;
+
+    addLog(
+        "Admin",
+        "created firewall rule " + id
+    );
+
+}
+
+
+// -----------------------------
+// ACTIVITY LOG
+// -----------------------------
+
+function addLog(user, action) {
+
+    const logs =
+        document.getElementById(
+            "activityLogs"
+        );
+
+    const log =
+        document.createElement("div");
+
+    log.className = "log";
+
+    log.innerHTML = `
+
+        <strong>${escapeHTML(user)}</strong>
+        ${escapeHTML(action)}
+        <br>
+        <small>Just now</small>
+
+    `;
+
+    logs.prepend(log);
+
+}
+
+
+// -----------------------------
+// HTML SECURITY
+// -----------------------------
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+// INITIALIZE
+
+updateSecurityScore(securityScore);
+
+</script>
+
+</body>
+</html>
